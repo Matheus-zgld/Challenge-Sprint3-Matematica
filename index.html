@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemática no Futebol Feminino</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        html{
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .section {
+            min-height: 100vh;
+            padding: 4rem 1rem;
+        }
+        .formula-box {
+            background-color: #1e293b;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        .player-dot {
+            width: 20px;
+            height: 20px;
+            background-color: #ec4899;
+            border-radius: 50%;
+            position: absolute;
+            transition: left 0.5s ease, top 0.5s ease;
+        }
+        .field {
+            background-color: #16a34a;
+            height: 300px;
+            position: relative;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            margin-top: 1rem;
+            background-image: 
+                linear-gradient(white, white),
+                linear-gradient(white, white),
+                linear-gradient(white, white),
+                linear-gradient(white, white),
+                linear-gradient(white, white);
+            background-size: 
+                100% 4px,
+                4px 100%,
+                100% 4px,
+                4px 100%,
+                100% 4px;
+            background-position: 
+                center,
+                center,
+                center,
+                center,
+                center;
+            background-repeat: no-repeat;
+        }
+        .player-icon {
+            width: 24px;
+            height: 24px;
+            position: absolute;
+            transition: left 0.1s linear, top 0.1s linear;
+            filter: drop-shadow(0 0 2px rgba(0,0,0,0.5));
+        }
+        .speed-display {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: rgba(0,0,0,0.7);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header class="sticky top-0 z-50 bg-slate-900/80 backdrop-blur-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-pink-500">Matemática no Futebol Feminino</h1>
+            <nav>
+                <ul class="flex space-x-6">
+                    <li><a href="#funcoes" class="hover:text-pink-400 transition">Funções</a></li>
+                    <li><a href="#limites" class="hover:text-pink-400 transition">Limites</a></li>
+                    <li><a href="#derivadas" class="hover:text-pink-400 transition">Derivadas</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Seção 1: Funções -->
+        <section id="funcoes" class="section container mx-auto">
+            <div class="max-w-4xl mx-auto" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4 text-pink-500">Crescimento de Seguidores</h2>
+                <p class="text-slate-300 mb-6">Analise como a taxa de crescimento afeta o número de seguidores de uma jogadora ao longo do tempo.</p>
+                
+                <div class="formula-box">
+                    <p class="text-sm text-slate-400 mb-1">Fórmula:</p>
+                    <p class="text-lg font-mono">f(t) = 5000 × (1 + taxa)<sup>t</sup></p>
+                </div>
+
+                <div class="mb-6">
+                    <label for="growthRate" class="block text-sm font-medium text-slate-300 mb-2">Taxa de crescimento (%):</label>
+                    <input type="range" id="growthRate" min="0.01" max="0.2" step="0.01" value="0.05" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer">
+                    <div class="flex justify-between text-xs text-slate-400 mt-1">
+                        <span>1%</span>
+                        <span id="currentRate" class="text-pink-500">5%</span>
+                        <span>20%</span>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 p-4 rounded-lg">
+                    <canvas id="followersChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 2: Limites -->
+        <section id="limites" class="section bg-slate-900">
+            <div class="container mx-auto max-w-4xl" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4 text-pink-500">Saturação do Engajamento</h2>
+                <p class="text-slate-300 mb-6">Observe como o engajamento digital atinge um limite máximo conforme o tempo passa.</p>
+                
+                <div class="formula-box">
+                    <p class="text-sm text-slate-400 mb-1">Notação matemática:</p>
+                    <p class="text-lg font-mono">lim<sub>t→∞</sub> f(t) = L</p>
+                </div>
+
+                <div class="bg-slate-800 p-4 rounded-lg relative">
+                    <canvas id="engagementChart"></canvas>
+                    <div id="limitTooltip" class="hidden absolute bg-slate-900 border border-pink-500 text-sm p-2 rounded shadow-lg" style="top: 30%; right: 10%;">
+                        Limite máximo de engajamento (L = 85%)
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 3: Derivadas -->
+        <section id="derivadas" class="section container mx-auto">
+            <div class="max-w-4xl mx-auto" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4 text-pink-500">Velocidade Instantânea em Campo</h2>
+                <p class="text-slate-300 mb-6">Visualize como a velocidade de uma jogadora varia durante uma partida.</p>
+                
+                <div class="formula-box">
+                    <p class="text-sm text-slate-400 mb-1">Fórmula:</p>
+                    <p class="text-lg font-mono">v(t) = ds/dt</p>
+                    <p class="text-sm text-slate-300 mt-1">onde s(t) é a posição da jogadora em metros</p>
+                </div>
+
+                <div class="field mb-4">
+                    <img id="playerIcon" src="http://static.photos/sport/32x32/1" class="player-icon" style="display: none;">
+                    <div id="speedDisplay" class="speed-display">0 m/s</div>
+                </div>
+
+                <div class="bg-slate-800 p-4 rounded-lg">
+                    <canvas id="velocityChart"></canvas>
+                </div>
+
+                <div class="mt-4 flex justify-center">
+                    <button id="playBtn" class="bg-pink-600 hover:bg-pink-700 text-white px-4 py-2 rounded-lg flex items-center">
+                        <i data-feather="play" class="mr-2"></i> Reproduzir Movimento
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-slate-400">Projeto: Aplicação de Conceitos Matemáticos no Futebol Feminino</p>
+            <p class="text-slate-500 text-sm mt-2">Challenge Sprint 3 - Passa a Bola</p>
+        </div>
+    </footer>
+
+    <script>
+        feather.replace();
+        
+        // Seção 1: Gráfico de seguidores
+        const growthRateInput = document.getElementById('growthRate');
+        const currentRateDisplay = document.getElementById('currentRate');
+        
+        const followersCtx = document.getElementById('followersChart').getContext('2d');
+        let followersChart = new Chart(followersCtx, {
+            type: 'line',
+            data: {
+                labels: Array.from({length: 12}, (_, i) => `Mês ${i+1}`),
+                datasets: [{
+                    label: 'Seguidores',
+                    data: [],
+                    borderColor: '#ec4899',
+                    backgroundColor: 'rgba(236, 72, 153, 0.1)',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#f8fafc'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        });
+
+        function updateFollowersChart() {
+            const rate = parseFloat(growthRateInput.value);
+            currentRateDisplay.textContent = `${Math.round(rate * 100)}%`;
+            
+            const data = [];
+            for (let t = 0; t < 12; t++) {
+                data.push(5000 * Math.pow(1 + rate, t));
+            }
+            
+            followersChart.data.datasets[0].data = data;
+            followersChart.update();
+        }
+
+        growthRateInput.addEventListener('input', updateFollowersChart);
+        updateFollowersChart();
+
+        // Seção 2: Gráfico de engajamento
+        const engagementCtx = document.getElementById('engagementChart').getContext('2d');
+        const engagementChart = new Chart(engagementCtx, {
+            type: 'line',
+            data: {
+                labels: Array.from({length: 24}, (_, i) => `${i}h`),
+                datasets: [
+                    {
+                        label: 'Engajamento',
+                        data: [],
+                        borderColor: '#8b5cf6',
+                        backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true
+                    },
+                    {
+                        label: 'Limite',
+                        data: [],
+                        borderColor: '#f59e0b',
+                        borderWidth: 1,
+                        borderDash: [5, 5],
+                        pointRadius: 0,
+                        tension: 0
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false
+                    }
+                },
+                scales: {
+                    y: {
+                        min: 0,
+                        max: 100,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#f8fafc'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Gerar dados de engajamento que se aproximam de um limite
+        const engagementData = [];
+        for (let t = 0; t < 24; t++) {
+            engagementData.push(85 * (1 - Math.exp(-0.2 * t)));
+        }
+        
+        engagementChart.data.datasets[0].data = engagementData;
+        engagementChart.data.datasets[1].data = Array(24).fill(85);
+        engagementChart.update();
+
+        // Tooltip para o limite
+        const engagementCanvas = document.getElementById('engagementChart');
+        const limitTooltip = document.getElementById('limitTooltip');
+        
+        engagementCanvas.addEventListener('mousemove', (e) => {
+            const rect = engagementCanvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            // Verificar se o mouse está perto da linha de limite (y ~ 30%)
+            if (y > rect.height * 0.28 && y < rect.height * 0.32) {
+                limitTooltip.style.display = 'block';
+                limitTooltip.style.left = `${x + 10}px`;
+                limitTooltip.style.top = `${y - 20}px`;
+            } else {
+                limitTooltip.style.display = 'none';
+            }
+        });
+
+        engagementCanvas.addEventListener('mouseout', () => {
+            limitTooltip.style.display = 'none';
+        });
+
+        // Seção 3: Velocidade em campo
+        const velocityCtx = document.getElementById('velocityChart').getContext('2d');
+        const velocityChart = new Chart(velocityCtx, {
+            type: 'line',
+            data: {
+                labels: Array.from({length: 20}, (_, i) => `${i}s`),
+                datasets: [{
+                    label: 'Velocidade (m/s)',
+                    data: [],
+                    borderColor: '#10b981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false
+                    }
+                },
+                scales: {
+                    y: {
+                        min: 0,
+                        max: 10,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#f8fafc'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Gerar dados de velocidade variável
+        const velocityData = [];
+        for (let t = 0; t < 20; t++) {
+            velocityData.push(3 + 4 * Math.sin(t * 0.5) + Math.random() * 0.5);
+        }
+        velocityChart.data.datasets[0].data = velocityData;
+        velocityChart.update();
+
+        // Animação do jogador
+        const playerIcon = document.getElementById('playerIcon');
+        const speedDisplay = document.getElementById('speedDisplay');
+        const field = document.querySelector('.field');
+        const playBtn = document.getElementById('playBtn');
+        
+        function animatePlayer() {
+            playBtn.disabled = true;
+            playBtn.innerHTML = '<i data-feather="loader" class="mr-2 animate-spin"></i> Em movimento...';
+            feather.replace();
+            
+            playerIcon.style.display = 'block';
+            const fieldWidth = field.offsetWidth - 24;
+            const fieldHeight = field.offsetHeight - 24;
+            const duration = 10000; // 10 segundos
+            
+            // Posição inicial no meio do campo
+            let x = fieldWidth / 2;
+            let y = fieldHeight / 2;
+            playerIcon.style.left = `${x}px`;
+            playerIcon.style.top = `${y}px`;
+            
+            // Direção inicial (direita)
+            let directionX = 1;
+            let directionY = 0;
+            
+            let currentTime = 0;
+            const interval = 100; // ms
+            const steps = duration / interval;
+            
+            let step = 0;
+            const animationInterval = setInterval(() => {
+                if (step >= steps) {
+                    clearInterval(animationInterval);
+                    playBtn.disabled = false;
+                    playBtn.innerHTML = '<i data-feather="play" class="mr-2"></i> Reproduzir Movimento';
+                    feather.replace();
+                    playerIcon.style.display = 'none';
+                    return;
+                }
+                
+                currentTime += interval / 1000; // em segundos
+                const timeIndex = Math.min(Math.floor(currentTime * 2), 19);
+                const velocity = velocityData[timeIndex];
+                
+                // Atualizar velocidade
+                speedDisplay.textContent = `${velocity.toFixed(1)} m/s`;
+                
+                // Mover o jogador
+                x += velocity * directionX * 0.5;
+                y += velocity * directionY * 0.5;
+                
+                // Verificar bordas e mudar direção
+                if (x > fieldWidth) {
+                    x = fieldWidth;
+                    directionX = 0;
+                    directionY = 1;
+                } else if (x < 0) {
+                    x = 0;
+                    directionX = 0;
+                    directionY = -1;
+                }
+                
+                if (y > fieldHeight) {
+                    y = fieldHeight;
+                    directionY = 0;
+                    directionX = -1;
+                } else if (y < 0) {
+                    y = 0;
+                    directionY = 0;
+                    directionX = 1;
+                }
+                
+                playerIcon.style.left = `${x}px`;
+                playerIcon.style.top = `${y}px`;
+                
+                step++;
+            }, interval);
+        }
+        
+        playBtn.addEventListener('click', animatePlayer);
+    </script>
+</body>
+</html>
